@@ -1,0 +1,32 @@
+@model AdminOverviewVm
+@{ ViewData["Title"] = "Dashboard Overview"; }
+
+<div class="row g-4">
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="d-flex justify-content-between"><div><small class="text-muted">Total Users</small><h3>@Model.TotalUsers</h3></div><i class="bi bi-people fs-1 text-primary opacity-25"></i></div></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="d-flex justify-content-between"><div><small class="text-muted">Active Stores</small><h3>@Model.ActiveStores</h3></div><i class="bi bi-shop fs-1 text-success opacity-25"></i></div></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="d-flex justify-content-between"><div><small class="text-muted">Total Orders</small><h3>@Model.TotalOrders</h3></div><i class="bi bi-receipt fs-1 text-info opacity-25"></i></div></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="d-flex justify-content-between"><div><small class="text-muted">Revenue</small><h3>@Model.TotalRevenue.ToString("C")</h3></div><i class="bi bi-currency-dollar fs-1 text-warning opacity-25"></i></div></div></div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4"><div class="card stat-card p-3"><small class="text-muted">Total Products</small><h4>@Model.TotalProducts</h4></div></div>
+    <div class="col-md-4"><div class="card stat-card p-3"><small class="text-muted">Total Stores</small><h4>@Model.TotalStores</h4></div></div>
+    <div class="col-md-4"><div class="card stat-card p-3"><small class="text-muted">Pending Orders</small><h4 class="text-warning">@Model.PendingOrders</h4></div></div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card"><div class="card-body">
+            <h5>Recent Orders</h5>
+            <table class="table table-sm"><thead><tr><th>ID</th><th>Customer</th><th>Status</th><th>Total</th><th>Date</th></tr></thead>
+                <tbody>@foreach (var o in Model.RecentOrders) { <tr><td><a asp-controller="Orders" asp-action="Details" asp-route-id="@o.Id">#@o.Id</a></td><td>@o.CustomerName</td><td><span class="badge bg-info">@o.Status</span></td><td>@o.TotalAmount.ToString("C")</td><td>@o.CreatedAt.ToString("MMM dd")</td></tr> }</tbody>
+            </table>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <h5>Top Stores</h5>
+            @foreach (var s in Model.TopStores) { <div class="d-flex justify-content-between mb-2"><span>@s.Name</span><span class="text-primary fw-bold">@s.Revenue.ToString("C")</span></div> }
+        </div></div>
+    </div>
+</div>

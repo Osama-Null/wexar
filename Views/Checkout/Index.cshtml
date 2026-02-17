@@ -1,0 +1,49 @@
+@model CheckoutVm
+@{ ViewData["Title"] = "Checkout"; }
+<div class="container py-4">
+    <h2><i class="bi bi-credit-card"></i> Checkout</h2>
+    <div class="row mt-3">
+        <div class="col-md-7">
+            <div class="card"><div class="card-body">
+                <h5>Shipping Information</h5>
+                <form asp-action="PlaceOrder" method="post">
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                    <div class="mb-3"><label asp-for="CustomerName" class="form-label"></label><input asp-for="CustomerName" class="form-control" /><span asp-validation-for="CustomerName" class="text-danger"></span></div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+                        <div class="col-md-6 mb-3"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+                    </div>
+                    <div class="mb-3"><label asp-for="ShippingAddress" class="form-label"></label><textarea asp-for="ShippingAddress" class="form-control" rows="3"></textarea><span asp-validation-for="ShippingAddress" class="text-danger"></span></div>
+                    <div class="mb-3"><label asp-for="PaymentMethod" class="form-label"></label>
+                        <select asp-for="PaymentMethod" class="form-select"><option value="COD">Cash on Delivery</option><option value="CreditCard">Credit Card</option></select>
+                    </div>
+                    @if (Model.DeliveryMethods != null && Model.DeliveryMethods.Any())
+                    {
+                        <div class="mb-3"><label class="form-label">Delivery Method</label>
+                            @foreach (var dm in Model.DeliveryMethods)
+                            {
+                                <div class="form-check"><input type="radio" name="DeliveryMethodId" value="@dm.Id" class="form-check-input" @(dm == Model.DeliveryMethods.First() ? "checked" : "") /><label class="form-check-label">@dm.Name - @dm.Fee.ToString("C") <small class="text-muted">(@dm.Description)</small></label></div>
+                            }
+                        </div>
+                    }
+                    <div class="mb-3"><label asp-for="Notes" class="form-label"></label><textarea asp-for="Notes" class="form-control" rows="2"></textarea></div>
+                    <button type="submit" class="btn btn-primary w-100 btn-lg"><i class="bi bi-check-circle"></i> Place Order</button>
+                </form>
+            </div></div>
+        </div>
+        <div class="col-md-5">
+            <div class="card"><div class="card-body">
+                <h5>Cart Summary</h5>
+                @if (Model.Cart != null) {
+                    @foreach (var item in Model.Cart.Items)
+                    {
+                        <div class="d-flex justify-content-between mb-2"><span>@item.ProductName x@item.Quantity</span><span>@item.TotalPrice.ToString("C")</span></div>
+                    }
+                    <hr /><p>Subtotal: @Model.Cart.Subtotal.ToString("C")</p>
+                    <p>Tax: @Model.Cart.Tax.ToString("C")</p>
+                    <p class="fw-bold fs-5">Total: @Model.Cart.Total.ToString("C")</p>
+                }
+            </div></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+@model AdminShopDetailsVm
+@{ ViewData["Title"] = Model.Name; }
+<a asp-action="Index" class="btn btn-outline-secondary btn-sm mb-3"><i class="bi bi-arrow-left"></i> Back</a>
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4"><div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+                @if (!string.IsNullOrEmpty(Model.LogoUrl))
+                {
+                    <img src="@Model.LogoUrl" alt="@Model.Name" style="max-height:64px;" class="rounded me-3" />
+                }
+                <div>
+                    <h4 class="mb-0">@Model.Name</h4>
+                    @if (!string.IsNullOrEmpty(Model.WebsiteUrl))
+                    {
+                        <a href="@Model.WebsiteUrl" target="_blank" class="text-muted small">@Model.WebsiteUrl</a>
+                    }
+                </div>
+            </div>
+            <p>@Model.Description</p>
+            <p><strong>Manager:</strong> @Model.ManagerName (@Model.ManagerEmail)</p>
+            <p><strong>Products:</strong> @Model.ProductCount &middot; <strong>Staff:</strong> @Model.StaffCount</p>
+            <p><strong>Status:</strong> <span class="badge bg-@(Model.IsActive ? "success" : "secondary")">@(Model.IsActive ? "Active" : "Inactive")</span> <span class="badge bg-@(Model.IsApproved ? "success" : "warning")">@(Model.IsApproved ? "Approved" : "Pending")</span></p>
+            <p><strong>Created:</strong> @Model.CreatedAt.ToString("MMM dd, yyyy")</p>
+        </div></div>
+    </div>
+</div>
+
+@if (Model.Products.Any())
+{
+    <div class="card">
+        <div class="card-header"><h6 class="mb-0"><i class="bi bi-box-seam"></i> Products (@Model.Products.Count)</h6></div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light"><tr><th>Name</th><th>Category</th><th>Price</th><th>Status</th></tr></thead>
+                <tbody>
+                    @foreach (var p in Model.Products)
+                    {
+                        <tr>
+                            <td>@p.Name</td>
+                            <td>@p.CategoryName</td>
+                            <td>$@p.Price.ToString("N2")</td>
+                            <td><span class="badge bg-@(p.IsAvailable ? "success" : "secondary")">@(p.IsAvailable ? "Available" : "Unavailable")</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

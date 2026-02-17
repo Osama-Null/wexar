@@ -1,0 +1,14 @@
+@model ShopRegisterVm
+@{ ViewData["Title"] = "Register Your Store"; }
+<div class="row justify-content-center"><div class="col-md-6">
+    <div class="card"><div class="card-body">
+        <h4 class="text-center mb-4"><i class="bi bi-shop"></i> Register Your Store</h4>
+        <form asp-action="Register" method="post">
+            <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="3"></textarea></div>
+            <div class="mb-3"><label asp-for="LogoUrl" class="form-label"></label><input asp-for="LogoUrl" class="form-control" placeholder="https://..." /></div>
+            <div class="mb-3"><label asp-for="WebsiteUrl" class="form-label"></label><input asp-for="WebsiteUrl" class="form-control" placeholder="https://..." /></div>
+            <button type="submit" class="btn btn-primary w-100">Register Store</button>
+        </form>
+    </div></div>
+</div></div>

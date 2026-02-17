@@ -1,0 +1,82 @@
+@{ ViewData["Title"] = "Shop"; }
+@{ var search = ViewBag.Search as ProductSearchVm; var products = ViewBag.Products as PagedResultVm<ProductCardVm>; var categories = ViewBag.Categories as List<Wexar.Models.Category>; var stores = ViewBag.Stores as List<Wexar.Models.Store>; }
+
+<div class="container py-4">
+    <h2><i class="bi bi-shop"></i> Shop</h2>
+    <div class="row mt-3">
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Filters</h5>
+                <form method="get">
+                    <div class="mb-3">
+                        <input type="text" name="Query" value="@search?.Query" class="form-control" placeholder="Search products..." />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select name="CategoryId" class="form-select">
+                            <option value="">All Categories</option>
+                            @if (categories != null) { foreach (var c in categories) { <option value="@c.Id" selected="@(search?.CategoryId == c.Id)">@c.Name</option> } }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Store</label>
+                        <select name="StoreId" class="form-select">
+                            <option value="">All Stores</option>
+                            @if (stores != null) { foreach (var s in stores) { <option value="@s.Id" selected="@(search?.StoreId == s.Id)">@s.Name</option> } }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Sort By</label>
+                        <select name="SortBy" class="form-select">
+                            <option value="newest" selected="@(search?.SortBy == "newest")">Newest</option>
+                            <option value="price_asc" selected="@(search?.SortBy == "price_asc")">Price: Low to High</option>
+                            <option value="price_desc" selected="@(search?.SortBy == "price_desc")">Price: High to Low</option>
+                            <option value="name" selected="@(search?.SortBy == "name")">Name</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-9">
+            @if (products == null || !products.Items.Any())
+            {
+                <div class="alert alert-info">No products found. Try adjusting your filters.</div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var p in products.Items)
+                    {
+                        <div class="col-6 col-lg-4">
+                            <div class="card product-card h-100">
+                                <div class="bg-light d-flex align-items-center justify-content-center" style="height:180px;">
+                                    @if (!string.IsNullOrEmpty(p.ImageUrl)) { <img src="@p.ImageUrl" class="img-fluid" style="max-height:180px;object-fit:cover;" /> }
+                                    else { <i class="bi bi-image text-muted" style="font-size:3rem;"></i> }
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <small class="text-muted">@p.StoreName &middot; @p.CategoryName</small>
+                                    <h6 class="mt-1">@p.Name</h6>
+                                    @if (!string.IsNullOrEmpty(p.Brand)) { <small class="text-muted">@p.Brand</small> }
+                                    <p class="text-primary fw-bold mt-auto mb-2">@p.Price.ToString("C")</p>
+                                    <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-outline-primary btn-sm">View</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                @if (products.TotalPages > 1)
+                {
+                    <nav class="mt-4"><ul class="pagination justify-content-center">
+                        @for (int i = 1; i <= products.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == products.CurrentPage ? "active" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-query="@search?.Query" asp-route-categoryId="@search?.CategoryId" asp-route-storeId="@search?.StoreId" asp-route-sortBy="@search?.SortBy">@i</a>
+                            </li>
+                        }
+                    </ul></nav>
+                }
+            }
+        </div>
+    </div>
+</div>

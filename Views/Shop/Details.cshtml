@@ -1,0 +1,46 @@
+@model ProductDetailsVm
+@{ ViewData["Title"] = Model.Name; }
+<div class="container py-4">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Shop" asp-action="Index">Shop</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Shop" asp-action="Store" asp-route-id="@Model.StoreId">@Model.StoreName</a></li>
+        <li class="breadcrumb-item active">@Model.Name</li>
+    </ol></nav>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height:400px;">
+                @{ var images = Model.ImageUrls?.Split(',').Select(u => u.Trim()).Where(u => !string.IsNullOrEmpty(u)).ToList(); }
+                @if (images != null && images.Any()) { <img src="@images.First()" alt="@Model.Name" class="img-fluid" style="max-height:400px;" /> }
+                else { <i class="bi bi-image text-muted" style="font-size:5rem;"></i> }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h2>@Model.Name</h2>
+            <p class="text-muted">@Model.StoreName &middot; @Model.CategoryName</p>
+            <h3 class="text-primary">@Model.Price.ToString("C")</h3>
+            <p>@Model.Description</p>
+            <table class="table table-sm"><tbody>
+                @if (!string.IsNullOrEmpty(Model.Brand)) { <tr><td><strong>Brand</strong></td><td>@Model.Brand</td></tr> }
+                @if (!string.IsNullOrEmpty(Model.Material)) { <tr><td><strong>Material</strong></td><td>@Model.Material</td></tr> }
+                @if (!string.IsNullOrEmpty(Model.Gender)) { <tr><td><strong>Gender</strong></td><td>@Model.Gender</td></tr> }
+                @if (!string.IsNullOrEmpty(Model.Size)) { <tr><td><strong>Size</strong></td><td>@Model.Size</td></tr> }
+                @if (!string.IsNullOrEmpty(Model.Color)) { <tr><td><strong>Color</strong></td><td>@Model.Color</td></tr> }
+                <tr><td><strong>In Stock</strong></td><td>@(Model.StockQuantity > 0 ? $"{Model.StockQuantity} available" : "Out of stock")</td></tr>
+            </tbody></table>
+            @if (Model.IsAvailable && Model.StockQuantity > 0)
+            {
+                <form asp-controller="Cart" asp-action="Add" method="post">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <div class="d-flex gap-2 align-items-center">
+                        <input type="number" name="quantity" value="1" min="1" max="@Model.StockQuantity" class="form-control" style="width:80px;" />
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </form>
+            }
+            else
+            {
+                <button class="btn btn-secondary" disabled>Out of Stock</button>
+            }
+        </div>
+    </div>
+</div>

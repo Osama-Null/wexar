@@ -1,0 +1,18 @@
+@model AdminOrderDetailsVm
+@{ ViewData["Title"] = $"Order #{Model.Id}"; }
+<a asp-action="Index" class="btn btn-outline-secondary btn-sm mb-3"><i class="bi bi-arrow-left"></i> Back</a>
+<div class="row"><div class="col-md-6"><div class="card"><div class="card-body">
+    <h5>Order #@Model.Id</h5><p><strong>Customer:</strong> @Model.CustomerName (@Model.CustomerEmail)</p><p><strong>Phone:</strong> @Model.CustomerPhone</p><p><strong>Address:</strong> @Model.ShippingAddress</p><p><strong>Payment:</strong> @Model.PaymentMethod @(Model.IsPaid ? "(Paid)" : "(Unpaid)")</p>
+</div></div></div>
+<div class="col-md-6"><div class="card"><div class="card-body">
+    <h5>Update Status</h5>
+    <form asp-action="UpdateStatus" method="post"><input type="hidden" name="id" value="@Model.Id" />
+        <select name="status" class="form-select mb-2">@foreach (var s in (string[])ViewBag.Statuses) { <option value="@s" selected="@(Model.Status == s)">@s</option> }</select>
+        <button class="btn btn-primary">Update</button>
+    </form>
+    <hr /><p>Subtotal: @Model.Subtotal.ToString("C")</p><p>Tax: @Model.Tax.ToString("C")</p><p>Shipping: @Model.ShippingFee.ToString("C")</p><p class="fw-bold fs-5">Total: @Model.TotalAmount.ToString("C")</p>
+</div></div></div></div>
+<h5 class="mt-4">Items</h5>
+<table class="table bg-white"><thead><tr><th>Product</th><th>Store</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+    <tbody>@foreach (var i in Model.Items) { <tr><td>@i.ProductName</td><td>@i.StoreName</td><td>@i.Quantity</td><td>@i.UnitPrice.ToString("C")</td><td>@i.TotalPrice.ToString("C")</td></tr> }</tbody>
+</table>

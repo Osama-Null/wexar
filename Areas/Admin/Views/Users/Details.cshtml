@@ -1,0 +1,10 @@
+@model AdminUserDetailsVm
+@{ ViewData["Title"] = $"{Model.FirstName} {Model.LastName}"; }
+<a asp-action="Index" class="btn btn-outline-secondary btn-sm mb-3"><i class="bi bi-arrow-left"></i> Back</a>
+<div class="card"><div class="card-body">
+    <h4>@Model.FirstName @Model.LastName</h4>
+    <p><strong>Email:</strong> @Model.Email</p><p><strong>Phone:</strong> @(Model.PhoneNumber ?? "N/A")</p>
+    <p><strong>Roles:</strong> @string.Join(", ", Model.Roles)</p><p><strong>Store:</strong> @(Model.StoreName ?? "None")</p>
+    <p><strong>Active:</strong> <span class="badge bg-@(Model.IsActive ? "success" : "secondary")">@(Model.IsActive ? "Yes" : "No")</span></p>
+    <p><strong>Joined:</strong> @Model.CreatedAt.ToString("MMM dd, yyyy") &middot; <strong>Last Login:</strong> @(Model.LastLoginAt?.ToString("MMM dd, yyyy HH:mm") ?? "Never")</p>
+</div></div>

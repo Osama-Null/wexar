@@ -1,0 +1,5 @@
+@model List<AdminRoleListVm>
+@{ ViewData["Title"] = "Manage Roles"; }
+<table class="table table-hover bg-white"><thead class="table-light"><tr><th>Role</th><th>Description</th><th>Users</th><th>Permissions</th><th></th></tr></thead>
+    <tbody>@foreach (var r in Model) { <tr><td><strong>@r.Name</strong> @if (r.IsSystem) { <span class="badge bg-secondary">System</span> }</td><td>@r.Description</td><td>@r.UserCount</td><td>@string.Join(", ", r.Permissions.Take(3)) @if (r.Permissions.Count > 3) { <span>+@(r.Permissions.Count - 3) more</span> }</td><td><a asp-action="EditPermissions" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">Edit Permissions</a></td></tr> }</tbody>
+</table>

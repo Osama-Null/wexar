@@ -1,0 +1,13 @@
+@model AdminUserCreateVm
+@{ ViewData["Title"] = "Create User"; }
+<a asp-action="Index" class="btn btn-outline-secondary btn-sm mb-3"><i class="bi bi-arrow-left"></i> Back</a>
+<div class="card"><div class="card-body">
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+    <form asp-action="Create" method="post">
+        <div class="row"><div class="col-md-6 mb-3"><label asp-for="FirstName" class="form-label"></label><input asp-for="FirstName" class="form-control" /></div><div class="col-md-6 mb-3"><label asp-for="LastName" class="form-label"></label><input asp-for="LastName" class="form-control" /></div></div>
+        <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="SelectedRole" class="form-label"></label><select asp-for="SelectedRole" class="form-select">@foreach (var r in Model.AvailableRoles) { <option value="@r">@r</option> }</select></div>
+        <button type="submit" class="btn btn-primary">Create User</button>
+    </form>
+</div></div>

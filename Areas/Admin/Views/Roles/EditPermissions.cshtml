@@ -1,0 +1,19 @@
+@model AdminRolePermissionsEditVm
+@{ ViewData["Title"] = $"Edit Permissions - {Model.RoleName}"; }
+<a asp-action="Index" class="btn btn-outline-secondary btn-sm mb-3"><i class="bi bi-arrow-left"></i> Back</a>
+<div class="card"><div class="card-body">
+    <h5>@Model.RoleName Permissions</h5>
+    <form asp-action="EditPermissions" method="post">
+        <input type="hidden" asp-for="RoleId" /><input type="hidden" asp-for="RoleName" />
+        @for (int i = 0; i < Model.Permissions.Count; i++) {
+            <input type="hidden" name="Permissions[@i].PermissionId" value="@Model.Permissions[i].PermissionId" />
+            <input type="hidden" name="Permissions[@i].Name" value="@Model.Permissions[i].Name" />
+            <input type="hidden" name="Permissions[@i].Description" value="@Model.Permissions[i].Description" />
+            <div class="form-check mb-2">
+                <input type="checkbox" name="Permissions[@i].IsGranted" value="true" class="form-check-input" @(Model.Permissions[i].IsGranted ? "checked" : "") />
+                <label class="form-check-label"><strong>@Model.Permissions[i].Name</strong> <small class="text-muted">- @Model.Permissions[i].Description</small></label>
+            </div>
+        }
+        <button type="submit" class="btn btn-primary mt-3">Save Permissions</button>
+    </form>
+</div></div>

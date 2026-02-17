@@ -1,0 +1,60 @@
+@model AdminProfileVm
+@{ ViewData["Title"] = "My Profile"; }
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-body text-center">
+                @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                {
+                    <img src="@Model.ProfileImageUrl" alt="Profile" class="rounded-circle mb-3" style="width:120px;height:120px;object-fit:cover;" />
+                }
+                else
+                {
+                    <div class="d-inline-flex align-items-center justify-content-center bg-light rounded-circle mb-3" style="width:120px;height:120px;">
+                        <i class="bi bi-person-fill" style="font-size:3rem;color:#6c757d;"></i>
+                    </div>
+                }
+                <h5>@Model.FirstName @Model.LastName</h5>
+                <p class="text-muted mb-1">@Model.Email</p>
+                <p class="mb-1">@foreach (var role in Model.Roles) { <span class="badge bg-primary me-1">@role</span> }</p>
+                <p class="text-muted small">Member since @Model.MemberSince.ToString("MMM dd, yyyy")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header"><h6 class="mb-0">Edit Profile</h6></div>
+            <div class="card-body">
+                <form asp-action="UpdateProfile" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">First Name</label>
+                        <input type="text" name="FirstName" value="@Model.FirstName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" name="LastName" value="@Model.LastName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Profile Image</label>
+                        <input type="file" name="ProfileImage" class="form-control" accept="image/*" />
+                        <small class="text-muted">Max 5MB. JPG, PNG, GIF, or WEBP.</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header"><h6 class="mb-0">Change Password</h6></div>
+            <div class="card-body">
+                <form asp-action="ChangePassword" method="post">
+                    <div class="mb-3"><label class="form-label">Current Password</label><input type="password" name="CurrentPassword" class="form-control" required /></div>
+                    <div class="mb-3"><label class="form-label">New Password</label><input type="password" name="NewPassword" class="form-control" required minlength="8" /></div>
+                    <div class="mb-3"><label class="form-label">Confirm New Password</label><input type="password" name="ConfirmNewPassword" class="form-control" required /></div>
+                    <button type="submit" class="btn btn-primary w-100">Change Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

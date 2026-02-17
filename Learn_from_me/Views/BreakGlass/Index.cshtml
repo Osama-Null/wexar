@@ -1,0 +1,710 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Break-Glass Console | OvensHug</title>
+    <style nonce="@ViewData["CspNonce"]">
+        :root {
+            --bg: #0f0f0f;
+            --bg2: #1a1a1a;
+            --card: #252525;
+            --text: #fff;
+            --muted: #a0a0a0;
+            --accent: #dc2626;
+            --green: #22c55e;
+            --yellow: #f59e0b;
+            --red: #ef4444;
+            --border: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        header {
+            background: var(--bg2);
+            border-bottom: 2px solid var(--accent);
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo { display: flex; align-items: center; gap: 10px; }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .logo h1 { font-size: 1.25rem; }
+        .logo span { color: var(--accent); }
+
+        .warning {
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-group { margin-bottom: 15px; }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: #b91c1c; }
+        .btn-secondary { background: var(--bg2); color: var(--text); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--border); }
+        .btn-danger { background: var(--red); color: #fff; }
+        .btn-warning { background: var(--yellow); color: #000; }
+
+        .hidden { display: none !important; }
+
+        .alert { padding: 12px 15px; border-radius: 8px; margin-bottom: 15px; }
+        .alert-error { background: rgba(239, 68, 68, 0.1); border: 1px solid var(--red); color: var(--red); }
+        .alert-success { background: rgba(34, 197, 94, 0.1); border: 1px solid var(--green); color: var(--green); }
+
+        .user-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .user-info h3 { font-size: 1rem; margin-bottom: 5px; }
+        .user-info p { color: var(--muted); font-size: 0.875rem; }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-right: 4px;
+        }
+
+        .badge-role { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
+        .badge-active { background: rgba(34, 197, 94, 0.2); color: var(--green); }
+        .badge-inactive { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+        .badge-locked { background: rgba(245, 158, 11, 0.2); color: var(--yellow); }
+
+        .user-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .user-actions button { padding: 6px 12px; font-size: 0.875rem; }
+
+        .status-bar {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .status-dot.online { background: var(--green); }
+        .status-dot.offline { background: var(--red); }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { color: var(--muted); font-weight: 500; font-size: 0.875rem; }
+
+        .loading { text-align: center; padding: 40px; color: var(--muted); }
+
+        .spinner {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @@keyframes spin { to { transform: rotate(360deg); } }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal h3 { margin-bottom: 15px; }
+        .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .tab.active { background: var(--accent); color: #fff; }
+        .tab:hover:not(.active) { background: var(--bg2); }
+
+        .grid { display: grid; gap: 20px; }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    </style>
+</head>
+<body>
+    <!-- Login View -->
+    <div id="login-view">
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">🔐</div>
+                    <h1>OvensHug <span>Break-Glass</span></h1>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="warning">
+                <span style="font-size: 24px">⚠️</span>
+                <div>
+                    <strong>Emergency Access Only</strong>
+                    <p>This console is for emergency administration. All actions are logged with CRITICAL severity.</p>
+                </div>
+            </div>
+
+            <div class="card" style="max-width: 450px; margin: 0 auto;">
+                <h2>🔑 Break-Glass Authentication</h2>
+                <div id="login-error" class="alert alert-error hidden"></div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required placeholder="breakglass@ovenshug.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label for="totp">TOTP Code (6 digits)</label>
+                        <input type="text" id="totp" required placeholder="123456" pattern="[0-9]{6}" maxlength="6" autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">
+                        🚀 Authenticate
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="hidden">
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">🔐</div>
+                    <h1>OvensHug <span>Break-Glass</span></h1>
+                </div>
+                <div class="status-bar">
+                    <div><span class="status-dot online"></span>Connected</div>
+                    <div>Expires: <span id="session-expiry">--:--</span></div>
+                    <button id="logout-btn" class="btn-secondary">🚪 Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="warning">
+                <span style="font-size: 24px">⚠️</span>
+                <div>
+                    <strong>Break-Glass Session Active</strong>
+                    <p>All actions logged. Token expires in <span id="time-remaining">5:00</span>.</p>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="users">👥 Users</button>
+                <button class="tab" data-tab="health">💓 Health</button>
+                <button class="tab" data-tab="audit">📋 Audit</button>
+                <button class="tab" data-tab="settings">⚙️ Settings</button>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="tab-users" class="tab-content">
+                <div class="card">
+                    <h2>👥 User Management</h2>
+                    <div id="users-list" class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Tab -->
+            <div id="tab-health" class="tab-content hidden">
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h2>🏥 System Health</h2>
+                        <div id="health-status" class="loading"><div class="spinner"></div></div>
+                    </div>
+                    <div class="card">
+                        <h2>💳 Payment Gateway</h2>
+                        <div id="payment-status" class="loading"><div class="spinner"></div></div>
+                        <div style="margin-top: 15px;">
+                            <button id="toggle-payments-btn" class="btn-warning">Toggle Payments</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Tab -->
+            <div id="tab-audit" class="tab-content hidden">
+                <div class="card">
+                    <h2>📋 Security Audit Logs</h2>
+                    <div style="margin-bottom: 15px;">
+                        <select id="audit-severity">
+                            <option value="">All Severities</option>
+                            <option value="Critical">Critical</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                        <button id="refresh-logs" class="btn-secondary" style="margin-left: 10px;">🔄 Refresh</button>
+                    </div>
+                    <div id="audit-logs" class="loading"><div class="spinner"></div></div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="tab-settings" class="tab-content hidden">
+                <div class="card">
+                    <h2>⚙️ Emergency Actions</h2>
+                    <p style="color: var(--muted); margin-bottom: 20px;">Use only in genuine emergencies.</p>
+                    <div class="grid grid-2">
+                        <button id="disable-all-payments" class="btn-danger" style="padding: 20px;">
+                            🚫 Disable All Payments
+                        </button>
+                        <button id="view-session-info" class="btn-secondary" style="padding: 20px;">
+                            ℹ️ Session Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modal-container" class="hidden"></div>
+
+    <script nonce="@ViewData["CspNonce"]">
+        // State
+        let token = null;
+        let expiry = null;
+        let timer = null;
+        const API = '/api/v1';
+
+        // Helpers
+        const $ = s => document.querySelector(s);
+        const $$ = s => document.querySelectorAll(s);
+
+        // API Call
+        async function api(url, opt = {}) {
+            const headers = { 'Content-Type': 'application/json', ...opt.headers };
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+
+            const response = await fetch(API + url, { ...opt, headers });
+            if (response.status === 401) { logout(); throw new Error('Session expired'); }
+
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.message || data.Message || data.errors?.[0] || 'Request failed');
+            return data;
+        }
+
+        // Login
+        async function login(email, password, totpCode) {
+            const response = await fetch(API + '/auth/breakglass-token', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, totpCode })
+            });
+
+            if (response.status === 404) throw new Error('Access denied: IP not allowed');
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.message || data.Message || 'Authentication failed');
+            return data;
+        }
+
+        function logout() {
+            token = null;
+            expiry = null;
+            if (timer) clearInterval(timer);
+            $('#login-view').classList.remove('hidden');
+            $('#dashboard-view').classList.add('hidden');
+            $('#login-form').reset();
+        }
+
+        function showDashboard(t, exp) {
+            token = t;
+            expiry = new Date(exp);
+            $('#login-view').classList.add('hidden');
+            $('#dashboard-view').classList.remove('hidden');
+            updateExpiry();
+            timer = setInterval(updateExpiry, 1000);
+            loadUsers();
+        }
+
+        function updateExpiry() {
+            if (!expiry) return;
+            const diff = expiry - new Date();
+            if (diff <= 0) { logout(); alert('Session expired'); return; }
+            const m = Math.floor(diff / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            $('#time-remaining').textContent = m + ':' + String(s).padStart(2, '0');
+            $('#session-expiry').textContent = expiry.toLocaleTimeString();
+        }
+
+        // Users
+        async function loadUsers() {
+            const container = $('#users-list');
+            container.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+            try {
+                const users = await api('/admin/users/all?pageSize=100');
+                if (!users?.length) { container.innerHTML = '<p>No users found.</p>'; return; }
+
+                container.innerHTML = users.map(u => `
+                    <div class="user-card">
+                        <div class="user-info">
+                            <h3>${u.firstName} ${u.lastName}</h3>
+                            <p>${u.email}</p>
+                            <div>${u.roles.map(r => '<span class="badge badge-role">' + r + '</span>').join('')}</div>
+                        </div>
+                        <div class="user-actions">
+                            <button class="btn-secondary" onclick="viewStatus('${u.id}')">📊 Status</button>
+                            <button class="btn-warning" onclick="forceReset('${u.id}')">🔑 Reset</button>
+                            <button class="btn-danger" onclick="toggleActive('${u.id}')">🚫 Toggle</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                container.innerHTML = '<div class="alert alert-error">' + e.message + '</div>';
+            }
+        }
+
+        async function viewStatus(id) {
+            try {
+                const s = await api('/admin/users/' + id + '/access-status');
+                showModal(`
+                    <h3>👤 User Access Status</h3>
+                    <table>
+                        <tr><td>Email</td><td>${s.email}</td></tr>
+                        <tr><td>Active</td><td><span class="badge ${s.isActive ? 'badge-active' : 'badge-inactive'}">${s.isActive ? 'Yes' : 'No'}</span></td></tr>
+                        <tr><td>Locked Out</td><td><span class="badge ${s.isLockedOut ? 'badge-locked' : 'badge-active'}">${s.isLockedOut ? 'Yes' : 'No'}</span></td></tr>
+                        <tr><td>Force Reset</td><td>${s.forcePasswordReset ? 'Yes' : 'No'}</td></tr>
+                        <tr><td>MFA Enabled</td><td>${s.mfaEnabled ? 'Yes' : 'No'}</td></tr>
+                        <tr><td>Failed Attempts</td><td>${s.accessFailedCount}</td></tr>
+                    </table>
+                `);
+            } catch (e) { alert('Error: ' + e.message); }
+        }
+
+        async function forceReset(id) {
+            if (!confirm('Force this user to reset their password on next login?')) return;
+            try {
+                await api('/admin/users/' + id + '/access-status', {
+                    method: 'PUT',
+                    body: JSON.stringify({ forcePasswordReset: true })
+                });
+                alert('Password reset flag set successfully.');
+                loadUsers();
+            } catch (e) { alert('Failed: ' + e.message); }
+        }
+
+        async function toggleActive(id) {
+            try {
+                const s = await api('/admin/users/' + id + '/access-status');
+                if (!confirm((s.isActive ? 'Deactivate' : 'Activate') + ' this user?')) return;
+                await api('/admin/users/' + id + '/access-status', {
+                    method: 'PUT',
+                    body: JSON.stringify({ isActive: !s.isActive })
+                });
+                alert('User ' + (s.isActive ? 'deactivated' : 'activated') + ' successfully.');
+                loadUsers();
+            } catch (e) { alert('Failed: ' + e.message); }
+        }
+
+        // Health
+        async function loadHealth() {
+            const hc = $('#health-status');
+            const pc = $('#payment-status');
+
+            try {
+                const h = await api('/health/diagnostics');
+                hc.innerHTML = `
+                    <div><span class="status-dot ${h.status === 'Healthy' ? 'online' : 'offline'}"></span><strong>${h.status}</strong></div>
+                    <table>${Object.values(h.checks).map(c => `
+                        <tr>
+                            <td>${c.name}</td>
+                            <td><span class="badge ${c.status === 'Healthy' ? 'badge-active' : 'badge-inactive'}">${c.status}</span></td>
+                            <td>${c.duration}</td>
+                        </tr>
+                    `).join('')}</table>
+                `;
+            } catch (e) { hc.innerHTML = '<div class="alert alert-error">' + e.message + '</div>'; }
+
+            try {
+                const p = await fetch('/health/payments').then(r => r.json());
+                pc.innerHTML = `
+                    <div><span class="status-dot ${p.available ? 'online' : 'offline'}"></span><strong>${p.available ? 'Available' : 'Unavailable'}</strong></div>
+                    <p style="margin-top: 10px; color: var(--muted);">${p.message}</p>
+                `;
+            } catch (e) { pc.innerHTML = '<div class="alert alert-error">' + e.message + '</div>'; }
+        }
+
+        async function togglePayments() {
+            try {
+                const p = await fetch('/health/payments').then(r => r.json());
+                if (!confirm((p.available ? 'Disable' : 'Enable') + ' online payments?')) return;
+                await api('/health/payments/toggle', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        onlinePaymentEnabled: !p.available,
+                        disabledMessage: p.available ? 'Payments disabled by administrator.' : null
+                    })
+                });
+                alert('Payments ' + (p.available ? 'disabled' : 'enabled') + ' successfully.');
+                loadHealth();
+            } catch (e) { alert('Failed: ' + e.message); }
+        }
+
+        // Audit Logs
+        async function loadAuditLogs() {
+            const container = $('#audit-logs');
+            const severity = $('#audit-severity').value;
+            container.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+            try {
+                let url = '/admin/audit-logs?pageSize=50';
+                if (severity) url += '&minSeverity=' + severity;
+
+                const response = await api(url);
+                const logs = response?.items || [];
+                if (!logs.length) { container.innerHTML = '<p>No audit logs found.</p>'; return; }
+
+                container.innerHTML = `
+                    <table>
+                        <thead><tr><th>Time</th><th>Action</th><th>Severity</th><th>Actor</th><th>Result</th></tr></thead>
+                        <tbody>${logs.map(l => `
+                            <tr>
+                                <td>${new Date(l.timestampUtc).toLocaleString()}</td>
+                                <td>${l.action}</td>
+                                <td><span class="badge ${l.severity === 'Critical' ? 'badge-inactive' : l.severity === 'High' ? 'badge-locked' : 'badge-role'}">${l.severity}</span></td>
+                                <td>${l.actorEmail || 'Anonymous'}</td>
+                                <td>${l.result}</td>
+                            </tr>
+                        `).join('')}</tbody>
+                    </table>
+                `;
+            } catch (e) { container.innerHTML = '<div class="alert alert-error">' + e.message + '</div>'; }
+        }
+
+        // Modal
+        function showModal(content) {
+            $('#modal-container').innerHTML = `
+                <div class="modal-overlay" onclick="hideModal()">
+                    <div class="modal" onclick="event.stopPropagation()">
+                        ${content}
+                        <div class="modal-actions">
+                            <button class="btn-secondary" onclick="hideModal()">Close</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            $('#modal-container').classList.remove('hidden');
+        }
+
+        function hideModal() {
+            $('#modal-container').classList.add('hidden');
+        }
+
+        // Tabs
+        function switchTab(name) {
+            $$('.tab').forEach(t => t.classList.remove('active'));
+            $$('.tab-content').forEach(c => c.classList.add('hidden'));
+            $(`.tab[data-tab="${name}"]`).classList.add('active');
+            $('#tab-' + name).classList.remove('hidden');
+
+            if (name === 'users') loadUsers();
+            else if (name === 'health') loadHealth();
+            else if (name === 'audit') loadAuditLogs();
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Login
+            $('#login-form').addEventListener('submit', async e => {
+                e.preventDefault();
+                $('#login-error').classList.add('hidden');
+                try {
+                    const result = await login($('#email').value, $('#password').value, $('#totp').value);
+                    showDashboard(result.token, result.expiration);
+                } catch (err) {
+                    $('#login-error').textContent = err.message;
+                    $('#login-error').classList.remove('hidden');
+                }
+            });
+
+            // Logout
+            $('#logout-btn').addEventListener('click', logout);
+
+            // Tabs
+            $$('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+            // Health
+            $('#toggle-payments-btn').addEventListener('click', togglePayments);
+            $('#disable-all-payments').addEventListener('click', async () => {
+                if (!confirm('EMERGENCY: Disable ALL online payments?')) return;
+                try {
+                    await api('/health/payments/toggle', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            onlinePaymentEnabled: false,
+                            disabledMessage: 'EMERGENCY: Payments disabled by Break-Glass administrator.'
+                        })
+                    });
+                    alert('All payments disabled.');
+                    loadHealth();
+                } catch (e) { alert('Failed: ' + e.message); }
+            });
+
+            // Audit
+            $('#refresh-logs').addEventListener('click', loadAuditLogs);
+            $('#audit-severity').addEventListener('change', loadAuditLogs);
+
+            // Session Info
+            $('#view-session-info').addEventListener('click', () => {
+                showModal(`
+                    <h3>ℹ️ Break-Glass Session Info</h3>
+                    <table>
+                        <tr><td>Token Expiry</td><td>${expiry?.toLocaleString() || 'Unknown'}</td></tr>
+                        <tr><td>Session Type</td><td>Break-Glass (CRITICAL)</td></tr>
+                        <tr><td>Audit Level</td><td>All actions logged</td></tr>
+                    </table>
+                    <p style="margin-top: 15px; color: var(--yellow);">
+                        ⚠️ Remember to document all actions taken during this session.
+                    </p>
+                `);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+@model AdminHealthVm
+@{ ViewData["Title"] = "System Health"; }
+<div class="row g-4">
+    <div class="col-md-6"><div class="card p-4">
+        <h5><i class="bi bi-database"></i> Database</h5>
+        <p>Connection: <span class="badge bg-@(Model.DatabaseConnected ? "success" : "danger")">@(Model.DatabaseConnected ? "Connected" : "Disconnected")</span></p>
+        <p>Database: @Model.DatabaseName</p>
+    </div></div>
+    <div class="col-md-6"><div class="card p-4">
+        <h5><i class="bi bi-gear"></i> Runtime</h5>
+        <p>Framework: @Model.RuntimeVersion</p>
+        <p>Environment: @Model.Environment</p>
+        <p>Server Time: @Model.ServerTime.ToString("yyyy-MM-dd HH:mm:ss UTC")</p>
+    </div></div>
+</div>
+<div class="row g-4 mt-2">
+    <div class="col-md-3"><div class="card p-3 text-center"><h3>@Model.UserCount</h3><small class="text-muted">Users</small></div></div>
+    <div class="col-md-3"><div class="card p-3 text-center"><h3>@Model.StoreCount</h3><small class="text-muted">Stores</small></div></div>
+    <div class="col-md-3"><div class="card p-3 text-center"><h3>@Model.ProductCount</h3><small class="text-muted">Products</small></div></div>
+    <div class="col-md-3"><div class="card p-3 text-center"><h3>@Model.OrderCount</h3><small class="text-muted">Orders</small></div></div>
+</div>
+<div class="row g-4 mt-2">
+    <div class="col-md-3"><div class="card p-3 text-center"><h3>@Model.RoleCount</h3><small class="text-muted">Roles</small></div></div>
+    <div class="col-md-3"><div class="card p-3 text-center"><h3>@Model.PermissionCount</h3><small class="text-muted">Permissions</small></div></div>
+</div>

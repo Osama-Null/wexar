@@ -1,0 +1,18 @@
+@model ShopEditVm
+@{ ViewData["Title"] = "Edit Shop"; }
+<div class="card"><div class="card-body">
+    <div class="d-flex justify-content-between mb-3"><h5>Shop Settings</h5>
+        <div>
+            <span class="badge bg-@(Model.IsApproved ? "success" : "warning")">@(Model.IsApproved ? "Approved" : "Pending Approval")</span>
+            <span class="badge bg-@(Model.IsActive ? "success" : "secondary")">@(Model.IsActive ? "Active" : "Inactive")</span>
+        </div>
+    </div>
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="3"></textarea></div>
+        <div class="mb-3"><label asp-for="LogoUrl" class="form-label"></label><input asp-for="LogoUrl" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="WebsiteUrl" class="form-label"></label><input asp-for="WebsiteUrl" class="form-control" /></div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+</div></div>

@@ -1,0 +1,11 @@
+@model AdminCategoryEditVm
+@{ ViewData["Title"] = "Add Category"; }
+<a asp-action="Index" class="btn btn-outline-secondary btn-sm mb-3"><i class="bi bi-arrow-left"></i> Back</a>
+<div class="card"><div class="card-body">
+    <form asp-action="Create" method="post">
+        <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="3"></textarea></div>
+        <div class="mb-3"><label asp-for="ParentCategoryId" class="form-label"></label><select asp-for="ParentCategoryId" class="form-select"><option value="">None (Top-level)</option>@foreach (var p in Model.AvailableParents) { <option value="@p.Id">@p.Name</option> }</select></div>
+        <button type="submit" class="btn btn-primary">Create</button>
+    </form>
+</div></div>

@@ -1,0 +1,6 @@
+@model List<StoreInventoryListVm>
+@{ ViewData["Title"] = "Inventory"; }
+<h5>Inventory (@Model.Count items)</h5>
+<table class="table table-hover bg-white mt-3"><thead class="table-light"><tr><th>Product</th><th>In Stock</th><th>Reorder Level</th><th>Available</th><th>Last Updated</th><th></th></tr></thead>
+    <tbody>@foreach (var i in Model) { <tr class="@(i.QuantityInStock <= i.ReorderLevel ? "table-warning" : "")"><td>@i.ProductName</td><td>@i.QuantityInStock</td><td>@i.ReorderLevel</td><td>@(i.IsAvailable ? "Yes" : "No")</td><td>@i.LastStockUpdate.ToString("MMM dd, HH:mm")</td><td><a asp-action="Adjust" asp-route-id="@i.Id" class="btn btn-sm btn-outline-primary">Adjust</a></td></tr> }</tbody>
+</table>

@@ -1,0 +1,92 @@
+@model HomeIndexVm
+@{ ViewData["Title"] = "Home"; }
+
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Welcome to Wexar</h1>
+        <p class="lead mt-3">Your unified multi-vendor clothing platform. Browse, compare, and shop from multiple retailers in one place.</p>
+        <a asp-controller="Shop" asp-action="Index" class="btn btn-light btn-lg mt-3"><i class="bi bi-shop"></i> Start Shopping</a>
+    </div>
+</section>
+
+@if (Model.Categories.Any())
+{
+    <section class="container my-5">
+        <h2 class="mb-4">Browse Categories</h2>
+        <div class="row g-3">
+            @foreach (var cat in Model.Categories)
+            {
+                <div class="col-md-4 col-lg-2">
+                    <a asp-controller="Shop" asp-action="Index" asp-route-categoryId="@cat.Id" class="text-decoration-none">
+                        <div class="card text-center p-3 store-card h-100">
+                            <h6 class="mb-1">@cat.Name</h6>
+                            <small class="text-muted">@cat.ProductCount products</small>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+@if (Model.TopStores.Any())
+{
+    <section class="container my-5">
+        <h2 class="mb-4">Featured Stores</h2>
+        <div class="row g-4">
+            @foreach (var store in Model.TopStores)
+            {
+                <div class="col-md-4 col-lg-3">
+                    <a asp-controller="Shop" asp-action="Store" asp-route-id="@store.Id" class="text-decoration-none">
+                        <div class="card store-card h-100 text-center p-4">
+                            @if (!string.IsNullOrEmpty(store.LogoUrl))
+                            {
+                                <img src="@store.LogoUrl" alt="@store.Name" class="rounded-circle mx-auto" style="width:64px;height:64px;object-fit:cover;" />
+                            }
+                            else
+                            {
+                                <div class="mx-auto rounded-circle bg-primary d-flex align-items-center justify-content-center" style="width:64px;height:64px;">
+                                    <i class="bi bi-shop text-white fs-3"></i>
+                                </div>
+                            }
+                            <h5 class="mt-3 text-dark">@store.Name</h5>
+                            <small class="text-muted">@store.ProductCount products</small>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+@if (Model.FeaturedProducts.Any())
+{
+    <section class="container my-5">
+        <h2 class="mb-4">Featured Products</h2>
+        <div class="row g-4">
+            @foreach (var product in Model.FeaturedProducts)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card product-card h-100">
+                        <div class="bg-light d-flex align-items-center justify-content-center" style="height:200px;">
+                            @if (!string.IsNullOrEmpty(product.ImageUrl))
+                            {
+                                <img src="@product.ImageUrl" alt="@product.Name" class="img-fluid" style="max-height:200px;object-fit:cover;" />
+                            }
+                            else
+                            {
+                                <i class="bi bi-image text-muted" style="font-size:3rem;"></i>
+                            }
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <small class="text-muted">@product.StoreName</small>
+                            <h6 class="card-title mt-1">@product.Name</h6>
+                            <p class="text-primary fw-bold mt-auto">@product.Price.ToString("C")</p>
+                            <a asp-controller="Shop" asp-action="Details" asp-route-id="@product.Id" class="btn btn-outline-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}

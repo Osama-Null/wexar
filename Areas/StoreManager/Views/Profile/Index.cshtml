@@ -1,0 +1,9 @@
+@model AdminProfileVm
+@{ ViewData["Title"] = "My Profile"; }
+<div class="card"><div class="card-body">
+    <h5><i class="bi bi-person-circle"></i> Profile</h5>
+    <p><strong>Name:</strong> @Model.FirstName @Model.LastName</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Roles:</strong> @string.Join(", ", Model.Roles)</p>
+    <p><strong>Member Since:</strong> @Model.MemberSince.ToString("MMM dd, yyyy")</p>
+</div></div>

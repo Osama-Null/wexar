@@ -1,0 +1,35 @@
+@model CustomerOrderDetailsVm
+@{ ViewData["Title"] = $"Order #{Model.Id}"; }
+<div class="container py-4">
+    <h2>Order #@Model.Id</h2>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <div class="card"><div class="card-body">
+                <h5>Order Info</h5>
+                <p><strong>Date:</strong> @Model.CreatedAt.ToString("MMM dd, yyyy HH:mm")</p>
+                <p><strong>Status:</strong> <span class="badge bg-info">@Model.Status</span></p>
+                <p><strong>Payment:</strong> @Model.PaymentMethod @(Model.IsPaid ? "(Paid)" : "(Unpaid)")</p>
+                <p><strong>Shipping:</strong> @Model.ShippingAddress</p>
+            </div></div>
+        </div>
+        <div class="col-md-6">
+            <div class="card"><div class="card-body">
+                <h5>Summary</h5>
+                <p>Subtotal: @Model.Subtotal.ToString("C")</p>
+                <p>Tax: @Model.Tax.ToString("C")</p>
+                <p>Shipping: @Model.ShippingFee.ToString("C")</p>
+                <hr /><p class="fw-bold fs-5">Total: @Model.TotalAmount.ToString("C")</p>
+            </div></div>
+        </div>
+    </div>
+    <h4 class="mt-4">Items</h4>
+    <table class="table"><thead><tr><th>Product</th><th>Store</th><th>Size</th><th>Color</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr><td>@item.ProductName</td><td>@item.StoreName</td><td>@item.Size</td><td>@item.Color</td><td>@item.Quantity</td><td>@item.UnitPrice.ToString("C")</td><td>@item.TotalPrice.ToString("C")</td></tr>
+            }
+        </tbody>
+    </table>
+    <a asp-action="Orders" class="btn btn-outline-secondary">Back to Orders</a>
+</div>

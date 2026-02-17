@@ -1,0 +1,6 @@
+@model List<AdminDeliveryListVm>
+@{ ViewData["Title"] = "Delivery Methods"; }
+<div class="d-flex justify-content-between mb-3"><h5>Delivery Methods</h5><a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus"></i> Add Method</a></div>
+<table class="table table-hover bg-white"><thead class="table-light"><tr><th>Name</th><th>Description</th><th>Fee</th><th>Active</th><th></th></tr></thead>
+    <tbody>@foreach (var d in Model) { <tr><td>@d.Name</td><td>@d.Description</td><td>@d.Fee.ToString("C")</td><td><span class="badge bg-@(d.IsActive ? "success" : "secondary")">@(d.IsActive ? "Active" : "Inactive")</span></td><td><a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-sm btn-outline-secondary">Edit</a></td></tr> }</tbody>
+</table>
