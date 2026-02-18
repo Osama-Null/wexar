@@ -1,19 +1,30 @@
 @model List<AdminUserListVm>
 @{ ViewData["Title"] = "Manage Users"; }
 <div class="d-flex justify-content-between mb-3"><h5>All Users (@Model.Count)</h5><a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus"></i> Create User</a></div>
-<div class="table-responsive"><table class="table table-hover bg-white rounded">
-    <thead class="table-light"><tr><th>Name</th><th>Email</th><th>Roles</th><th>Active</th><th>Last Login</th><th>Actions</th></tr></thead>
-    <tbody>
-        @foreach (var u in Model)
-        {
-            <tr><td>@u.FullName</td><td>@u.Email</td><td>@string.Join(", ", u.Roles)</td>
-                <td><span class="badge bg-@(u.IsActive ? "success" : "secondary")">@(u.IsActive ? "Active" : "Inactive")</span></td>
-                <td>@(u.LastLoginAt?.ToString("MMM dd") ?? "Never")</td>
-                <td class="d-flex gap-1">
-                    <a asp-action="Details" asp-route-id="@u.Id" class="btn btn-sm btn-outline-primary">View</a>
-                    <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
-                    <form asp-action="ToggleActive" asp-route-id="@u.Id" method="post"><button class="btn btn-sm btn-outline-@(u.IsActive ? "danger" : "success")">@(u.IsActive ? "Deactivate" : "Activate")</button></form>
-                </td></tr>
-        }
-    </tbody>
-</table></div>
+@if (Model.Any())
+{
+    <div class="table-responsive"><table class="table table-hover bg-white rounded">
+        <thead class="table-light"><tr><th>Name</th><th>Email</th><th>Roles</th><th>Active</th><th>Last Login</th><th>Actions</th></tr></thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr><td>@u.FullName</td><td>@u.Email</td><td>@string.Join(", ", u.Roles)</td>
+                    <td><span class="badge bg-@(u.IsActive ? "success" : "secondary")">@(u.IsActive ? "Active" : "Inactive")</span></td>
+                    <td>@(u.LastLoginAt?.ToString("MMM dd") ?? "Never")</td>
+                    <td class="d-flex gap-1">
+                        <a asp-action="Details" asp-route-id="@u.Id" class="btn btn-sm btn-outline-primary">View</a>
+                        <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <form asp-action="ToggleActive" asp-route-id="@u.Id" method="post"><button class="btn btn-sm btn-outline-@(u.IsActive ? "danger" : "success")">@(u.IsActive ? "Deactivate" : "Activate")</button></form>
+                    </td></tr>
+            }
+        </tbody>
+    </table></div>
+}
+else
+{
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-people" style="font-size:3rem;"></i>
+        <p class="mt-2 mb-0">No users found</p>
+        <small>Click "Create User" to add a new user</small>
+    </div>
+}

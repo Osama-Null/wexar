@@ -5,7 +5,7 @@
     <div class="col-md-3"><div class="card stat-card p-3"><small class="text-muted">Products</small><h3>@Model.TotalProducts</h3></div></div>
     <div class="col-md-3"><div class="card stat-card p-3"><small class="text-muted">Total Orders</small><h3>@Model.TotalOrders</h3></div></div>
     <div class="col-md-3"><div class="card stat-card p-3"><small class="text-muted">Pending Orders</small><h3 class="text-warning">@Model.PendingOrders</h3></div></div>
-    <div class="col-md-3"><div class="card stat-card p-3"><small class="text-muted">Revenue</small><h3 class="text-success">@Model.Revenue.ToString("C")</h3></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><small class="text-muted">Revenue</small><h3 class="text-success">@Model.Revenue.ToString("N3") KWD</h3></div></div>
 </div>
 <div class="row g-4 mt-2">
     <div class="col-md-4"><div class="card stat-card p-3"><small class="text-muted">Low Stock Items</small><h3 class="@(Model.LowStockCount > 0 ? "text-danger" : "")">@Model.LowStockCount</h3></div></div>

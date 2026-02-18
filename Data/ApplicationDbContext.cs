@@ -171,8 +171,8 @@ namespace Wexar.Data
 
         protected override void ConfigureConventions(ModelConfigurationBuilder builder)
         {
-            builder.Properties<decimal>().HavePrecision(18, 2);
-            builder.Properties<decimal?>().HavePrecision(18, 2);
+            builder.Properties<decimal>().HavePrecision(18, 3);
+            builder.Properties<decimal?>().HavePrecision(18, 3);
         }
     }
 }

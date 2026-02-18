@@ -58,7 +58,7 @@
                                     <small class="text-muted">@p.StoreName &middot; @p.CategoryName</small>
                                     <h6 class="mt-1">@p.Name</h6>
                                     @if (!string.IsNullOrEmpty(p.Brand)) { <small class="text-muted">@p.Brand</small> }
-                                    <p class="text-primary fw-bold mt-auto mb-2">@p.Price.ToString("C")</p>
+                                    <p class="text-primary fw-bold mt-auto mb-2">@p.Price.ToString("N3") KWD</p>
                                     <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-outline-primary btn-sm">View</a>
                                 </div>
                             </div>

@@ -91,3 +91,6 @@ node_modules/
 appsettings.*.json
 !appsettings.json
 !appsettings.Development.json
+
+# User-uploaded files
+wwwroot/uploads/

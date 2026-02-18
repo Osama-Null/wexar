@@ -6,7 +6,7 @@
     <p class="lead text-muted">Your order #@Model.OrderId has been confirmed.</p>
     <div class="card d-inline-block mt-3 p-4">
         <p>Order ID: <strong>#@Model.OrderId</strong></p>
-        <p>Total: <strong>@Model.TotalAmount.ToString("C")</strong></p>
+        <p>Total: <strong>@Model.TotalAmount.ToString("N3") KWD</strong></p>
         <p>Payment: <strong>@Model.PaymentMethod</strong></p>
         <p>Date: <strong>@Model.CreatedAt.ToString("MMM dd, yyyy HH:mm")</strong></p>
     </div>

@@ -46,7 +46,10 @@ namespace Wexar.Services
         {
             if (string.IsNullOrEmpty(filePath)) return;
 
-            var fullPath = Path.Combine(_env.WebRootPath, filePath.TrimStart('/'));
+            var fullPath = Path.GetFullPath(Path.Combine(_env.WebRootPath, filePath.TrimStart('/', '\\')));
+            var uploadsRoot = Path.GetFullPath(Path.Combine(_env.WebRootPath, "uploads"));
+            if (!fullPath.StartsWith(uploadsRoot, StringComparison.OrdinalIgnoreCase)) return;
+
             if (File.Exists(fullPath))
                 File.Delete(fullPath);
         }

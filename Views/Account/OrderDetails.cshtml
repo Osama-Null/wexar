@@ -15,10 +15,10 @@
         <div class="col-md-6">
             <div class="card"><div class="card-body">
                 <h5>Summary</h5>
-                <p>Subtotal: @Model.Subtotal.ToString("C")</p>
-                <p>Tax: @Model.Tax.ToString("C")</p>
-                <p>Shipping: @Model.ShippingFee.ToString("C")</p>
-                <hr /><p class="fw-bold fs-5">Total: @Model.TotalAmount.ToString("C")</p>
+                <p>Subtotal: @Model.Subtotal.ToString("N3") KWD</p>
+                <p>Tax: @Model.Tax.ToString("N3") KWD</p>
+                <p>Shipping: @Model.ShippingFee.ToString("N3") KWD</p>
+                <hr /><p class="fw-bold fs-5">Total: @Model.TotalAmount.ToString("N3") KWD</p>
             </div></div>
         </div>
     </div>
@@ -27,7 +27,7 @@
         <tbody>
             @foreach (var item in Model.Items)
             {
-                <tr><td>@item.ProductName</td><td>@item.StoreName</td><td>@item.Size</td><td>@item.Color</td><td>@item.Quantity</td><td>@item.UnitPrice.ToString("C")</td><td>@item.TotalPrice.ToString("C")</td></tr>
+                <tr><td>@item.ProductName</td><td>@item.StoreName</td><td>@item.Size</td><td>@item.Color</td><td>@item.Quantity</td><td>@item.UnitPrice.ToString("N3") KWD</td><td>@item.TotalPrice.ToString("N3") KWD</td></tr>
             }
         </tbody>
     </table>

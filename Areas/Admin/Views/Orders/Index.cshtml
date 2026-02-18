@@ -4,6 +4,17 @@
     <a asp-action="Index" class="btn btn-sm @(ViewBag.SelectedStatus == null ? "btn-primary" : "btn-outline-primary")">All</a>
     @foreach (var s in (string[])ViewBag.Statuses) { <a asp-action="Index" asp-route-status="@s" class="btn btn-sm @(ViewBag.SelectedStatus == s ? "btn-primary" : "btn-outline-primary")">@s</a> }
 </div>
-<table class="table table-hover bg-white"><thead class="table-light"><tr><th>ID</th><th>Customer</th><th>Total</th><th>Paid</th><th>Status</th><th>Date</th><th></th></tr></thead>
-    <tbody>@foreach (var o in Model) { <tr><td>#@o.Id</td><td>@o.CustomerName</td><td>@o.TotalAmount.ToString("C")</td><td>@(o.IsPaid ? "Yes" : "No")</td><td><span class="badge bg-info">@o.Status</span></td><td>@o.CreatedAt.ToString("MMM dd")</td><td><a asp-action="Details" asp-route-id="@o.Id" class="btn btn-sm btn-outline-primary">Details</a></td></tr> }</tbody>
-</table>
+@if (Model.Any())
+{
+    <table class="table table-hover bg-white"><thead class="table-light"><tr><th>ID</th><th>Customer</th><th>Total</th><th>Paid</th><th>Status</th><th>Date</th><th></th></tr></thead>
+        <tbody>@foreach (var o in Model) { <tr><td>#@o.Id</td><td>@o.CustomerName</td><td>@o.TotalAmount.ToString("N3") KWD</td><td>@(o.IsPaid ? "Yes" : "No")</td><td><span class="badge bg-info">@o.Status</span></td><td>@o.CreatedAt.ToString("MMM dd")</td><td><a asp-action="Details" asp-route-id="@o.Id" class="btn btn-sm btn-outline-primary">Details</a></td></tr> }</tbody>
+    </table>
+}
+else
+{
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-receipt" style="font-size:3rem;"></i>
+        <p class="mt-2 mb-0">No orders yet</p>
+        <small>Orders will appear here when customers make purchases</small>
+    </div>
+}

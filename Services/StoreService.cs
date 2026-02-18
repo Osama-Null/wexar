@@ -39,7 +39,7 @@ namespace Wexar.Services
         {
             return await _context.Stores
                 .Include(s => s.Manager)
-                .Include(s => s.Products)
+                .Include(s => s.Products).ThenInclude(p => p.Category)
                 .Include(s => s.StoreUsers).ThenInclude(su => su.User)
                 .Include(s => s.Inventories)
                 .FirstOrDefaultAsync(s => s.Id == id);
@@ -68,7 +68,6 @@ namespace Wexar.Services
         public async Task UpdateAsync(Store store)
         {
             store.UpdatedAt = DateTime.UtcNow;
-            _context.Stores.Update(store);
             await _context.SaveChangesAsync();
         }
 

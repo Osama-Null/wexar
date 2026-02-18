@@ -1,124 +1,190 @@
 @model AdminShopCreateVm
 @{ ViewData["Title"] = "Create Shop"; }
 
-<a asp-action="Index" class="btn btn-outline-secondary btn-sm mb-3"><i class="bi bi-arrow-left"></i> Back</a>
+<a asp-action="Index" class="btn btn-outline-secondary btn-sm mb-3"><i class="bi bi-arrow-left"></i> Back to Shops</a>
 
 <form asp-action="Create" method="post" enctype="multipart/form-data">
+
     <div class="card mb-4">
-        <div class="card-header"><h6 class="mb-0"><i class="bi bi-shop"></i> Shop Details</h6></div>
+        <div class="card-header bg-white"><h6 class="mb-0"><i class="bi bi-shop"></i> Shop Information</h6></div>
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <label asp-for="Name" class="form-label"></label>
-                        <input asp-for="Name" class="form-control" />
+                        <label asp-for="Name" class="form-label">Shop Name <span class="text-danger">*</span></label>
+                        <input asp-for="Name" class="form-control" placeholder="e.g. Urban Style Co." />
                         <span asp-validation-for="Name" class="text-danger"></span>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <label asp-for="WebsiteUrl" class="form-label"></label>
-                        <input asp-for="WebsiteUrl" class="form-control" placeholder="https://" />
+                        <label asp-for="WebsiteUrl" class="form-label">Website <small class="text-muted">(optional)</small></label>
+                        <input asp-for="WebsiteUrl" class="form-control" placeholder="https://www.example.com" />
                     </div>
                 </div>
             </div>
             <div class="mb-3">
-                <label asp-for="Description" class="form-label"></label>
-                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <label asp-for="Description" class="form-label">Description <small class="text-muted">(optional)</small></label>
+                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Describe what this shop sells, its style, target audience..."></textarea>
             </div>
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <label asp-for="LogoFile" class="form-label"></label>
+                        <label asp-for="LogoFile" class="form-label"><i class="bi bi-image"></i> Shop Logo <small class="text-muted">(optional)</small></label>
                         <input asp-for="LogoFile" class="form-control" type="file" accept="image/*" />
                         <span asp-validation-for="LogoFile" class="text-danger"></span>
-                        <small class="text-muted">Max 5MB. JPG, PNG, GIF, or WEBP.</small>
+                        <small class="text-muted d-block mt-1">The shop's brand logo shown in listings. Max 5MB &middot; JPG, PNG, GIF, WEBP</small>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <label asp-for="ManagerUserId" class="form-label"></label>
+                        <label asp-for="ManagerUserId" class="form-label">Store Manager</label>
                         <select asp-for="ManagerUserId" class="form-select">
-                            <option value="">-- Assign me as manager --</option>
+                            <option value="">-- Assign myself as manager --</option>
                             @foreach (var m in Model.AvailableManagers)
                             {
                                 <option value="@m.UserId">@m.DisplayName</option>
                             }
                         </select>
+                        <small class="text-muted d-block mt-1">The user who will own and manage this shop</small>
                     </div>
                 </div>
             </div>
-            <div class="form-check mb-3">
+            <div class="form-check">
                 <input asp-for="IsApproved" class="form-check-input" />
-                <label asp-for="IsApproved" class="form-check-label">Auto-approve this shop</label>
+                <label asp-for="IsApproved" class="form-check-label">Approve shop immediately</label>
+                <small class="text-muted d-block">If unchecked, the shop will require manual approval before it's visible to customers</small>
             </div>
         </div>
     </div>
 
     <div class="card mb-4">
-        <div class="card-header d-flex justify-content-between align-items-center">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
             <h6 class="mb-0"><i class="bi bi-box-seam"></i> Products</h6>
-            <button type="button" class="btn btn-sm btn-outline-primary" id="addProductBtn"><i class="bi bi-plus-lg"></i> Add Product</button>
+            <button type="button" class="btn btn-sm btn-primary" id="addProductBtn"><i class="bi bi-plus-lg"></i> Add Product</button>
         </div>
         <div class="card-body" id="productsContainer">
-            <p class="text-muted mb-0" id="noProductsMsg">No products added yet. Click "Add Product" to add products to this shop.</p>
+            <div class="text-center text-muted py-4" id="noProductsMsg">
+                <i class="bi bi-inbox" style="font-size:2rem;"></i>
+                <p class="mt-2 mb-0">No products yet. Click <strong>"Add Product"</strong> above to add initial inventory.</p>
+                <small>You can also add products later from the store manager dashboard.</small>
+            </div>
         </div>
     </div>
 
-    <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-check-lg"></i> Create Shop</button>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-check-lg"></i> Create Shop</button>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-lg">Cancel</a>
+    </div>
 </form>
 
 @section Scripts {
 <script>
     (function () {
-        let productIndex = 0;
-        const container = document.getElementById('productsContainer');
-        const addBtn = document.getElementById('addProductBtn');
-        const noMsg = document.getElementById('noProductsMsg');
-        const categories = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AvailableCategories));
+        var productIndex = 0;
+        var container = document.getElementById('productsContainer');
+        var addBtn = document.getElementById('addProductBtn');
+        var noMsg = document.getElementById('noProductsMsg');
+        var categories = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AvailableCategories, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
 
-        function buildCategoryOptions(selectedId) {
-            let opts = '<option value="">-- Select Category --</option>';
-            categories.forEach(function (c) {
-                opts += '<option value="' + c.id + '"' + (c.id === selectedId ? ' selected' : '') + '>' + c.name + '</option>';
-            });
-            return opts;
+        function catOpts() {
+            var o = '<option value="">-- Choose a category --</option>';
+            for (var j = 0; j < categories.length; j++) {
+                o += '<option value="' + categories[j].id + '">' + categories[j].name + '</option>';
+            }
+            return o;
         }
 
         function addProduct() {
             noMsg.style.display = 'none';
-            const i = productIndex++;
-            const div = document.createElement('div');
-            div.className = 'border rounded p-3 mb-3 product-row';
-            div.innerHTML =
-                '<div class="d-flex justify-content-between align-items-center mb-2">' +
-                    '<strong>Product #' + (i + 1) + '</strong>' +
-                    '<button type="button" class="btn btn-sm btn-outline-danger remove-product-btn"><i class="bi bi-trash"></i> Remove</button>' +
+            var i = productIndex++;
+            var n = i + 1;
+            var d = document.createElement('div');
+            d.className = 'border rounded p-3 mb-3 product-row';
+            d.innerHTML =
+                '<div class="d-flex justify-content-between align-items-center mb-3">' +
+                    '<h6 class="mb-0"><i class="bi bi-tag"></i> Product #' + n + '</h6>' +
+                    '<button type="button" class="btn btn-sm btn-outline-danger remove-btn"><i class="bi bi-x-lg"></i> Remove</button>' +
                 '</div>' +
-                '<div class="row">' +
-                    '<div class="col-md-4 mb-2"><label class="form-label">Name *</label><input name="Products[' + i + '].Name" class="form-control" required /></div>' +
-                    '<div class="col-md-4 mb-2"><label class="form-label">Category *</label><select name="Products[' + i + '].CategoryId" class="form-select" required>' + buildCategoryOptions(0) + '</select></div>' +
-                    '<div class="col-md-4 mb-2"><label class="form-label">Price *</label><input name="Products[' + i + '].Price" type="number" step="0.01" min="0.01" class="form-control" required /></div>' +
-                '</div>' +
-                '<div class="row">' +
-                    '<div class="col-md-3 mb-2"><label class="form-label">Brand</label><input name="Products[' + i + '].Brand" class="form-control" /></div>' +
-                    '<div class="col-md-2 mb-2"><label class="form-label">Size</label><input name="Products[' + i + '].Size" class="form-control" /></div>' +
-                    '<div class="col-md-2 mb-2"><label class="form-label">Color</label><input name="Products[' + i + '].Color" class="form-control" /></div>' +
-                    '<div class="col-md-2 mb-2"><label class="form-label">Gender</label><select name="Products[' + i + '].Gender" class="form-select"><option value="">--</option><option value="Male">Male</option><option value="Female">Female</option><option value="Unisex">Unisex</option></select></div>' +
-                    '<div class="col-md-3 mb-2"><label class="form-label">Material</label><input name="Products[' + i + '].Material" class="form-control" /></div>' +
-                '</div>' +
-                '<div class="row">' +
-                    '<div class="col-md-4 mb-2"><label class="form-label">Description</label><textarea name="Products[' + i + '].Description" class="form-control" rows="2"></textarea></div>' +
-                    '<div class="col-md-2 mb-2"><label class="form-label">Initial Stock</label><input name="Products[' + i + '].InitialStock" type="number" min="0" value="0" class="form-control" /></div>' +
-                '</div>';
-            container.appendChild(div);
 
-            div.querySelector('.remove-product-btn').addEventListener('click', function () {
-                div.remove();
-                if (container.querySelectorAll('.product-row').length === 0) {
-                    noMsg.style.display = '';
-                }
+                '<div class="row">' +
+                    '<div class="col-md-5 mb-3">' +
+                        '<label class="form-label">Product Name <span class="text-danger">*</span></label>' +
+                        '<input name="Products[' + i + '].Name" class="form-control" placeholder="e.g. Classic Fit Polo Shirt" required />' +
+                    '</div>' +
+                    '<div class="col-md-4 mb-3">' +
+                        '<label class="form-label">Category <span class="text-danger">*</span></label>' +
+                        '<select name="Products[' + i + '].CategoryId" class="form-select" required>' + catOpts() + '</select>' +
+                    '</div>' +
+                    '<div class="col-md-3 mb-3">' +
+                        '<label class="form-label">Price (KWD) <span class="text-danger">*</span></label>' +
+                        '<div class="input-group"><span class="input-group-text">KWD</span><input name="Products[' + i + '].Price" type="number" step="0.001" min="0.001" class="form-control" placeholder="14.750" required /></div>' +
+                    '</div>' +
+                '</div>' +
+
+                '<div class="row">' +
+                    '<div class="col-md-3 mb-3">' +
+                        '<label class="form-label">Brand</label>' +
+                        '<input name="Products[' + i + '].Brand" class="form-control" placeholder="e.g. Nike, Zara, H&M" />' +
+                    '</div>' +
+                    '<div class="col-md-2 mb-3">' +
+                        '<label class="form-label">Size</label>' +
+                        '<input name="Products[' + i + '].Size" class="form-control" placeholder="S, M, L, 42..." />' +
+                        '<small class="text-muted">Clothing or shoe size</small>' +
+                    '</div>' +
+                    '<div class="col-md-2 mb-3">' +
+                        '<label class="form-label">Color</label>' +
+                        '<input name="Products[' + i + '].Color" class="form-control" placeholder="e.g. Navy Blue" />' +
+                    '</div>' +
+                    '<div class="col-md-2 mb-3">' +
+                        '<label class="form-label">Gender</label>' +
+                        '<select name="Products[' + i + '].Gender" class="form-select">' +
+                            '<option value="">Any</option><option value="Male">Male</option><option value="Female">Female</option><option value="Unisex">Unisex</option>' +
+                        '</select>' +
+                        '<small class="text-muted">Target audience</small>' +
+                    '</div>' +
+                    '<div class="col-md-3 mb-3">' +
+                        '<label class="form-label">Material</label>' +
+                        '<input name="Products[' + i + '].Material" class="form-control" placeholder="e.g. 100% Cotton" />' +
+                    '</div>' +
+                '</div>' +
+
+                '<div class="row">' +
+                    '<div class="col-md-6 mb-3">' +
+                        '<label class="form-label">Description</label>' +
+                        '<textarea name="Products[' + i + '].Description" class="form-control" rows="2" placeholder="Briefly describe this product — features, fit, care instructions..."></textarea>' +
+                    '</div>' +
+                    '<div class="col-md-3 mb-3">' +
+                        '<label class="form-label"><i class="bi bi-images"></i> Product Images</label>' +
+                        '<input name="Products[' + i + '].ProductImages" type="file" class="form-control" accept="image/*" multiple />' +
+                        '<small class="text-muted">Photos of this product. Max 5MB each.</small>' +
+                    '</div>' +
+                    '<div class="col-md-3 mb-3">' +
+                        '<label class="form-label">Initial Stock</label>' +
+                        '<input name="Products[' + i + '].InitialStock" type="number" min="0" value="0" class="form-control" />' +
+                        '<small class="text-muted">Starting inventory count</small>' +
+                    '</div>' +
+                '</div>';
+
+            container.appendChild(d);
+
+            d.querySelector('.remove-btn').addEventListener('click', function () {
+                d.remove();
+                if (!container.querySelector('.product-row')) noMsg.style.display = '';
+                reindex();
             });
+        }
+
+        function reindex() {
+            var rows = container.querySelectorAll('.product-row');
+            for (var r = 0; r < rows.length; r++) {
+                rows[r].querySelector('h6').innerHTML = '<i class="bi bi-tag"></i> Product #' + (r + 1);
+                var fields = rows[r].querySelectorAll('input, select, textarea');
+                for (var f = 0; f < fields.length; f++) {
+                    var n = fields[f].getAttribute('name');
+                    if (n) fields[f].setAttribute('name', n.replace(/Products\[\d+\]/, 'Products[' + r + ']'));
+                }
+            }
         }
 
         addBtn.addEventListener('click', addProduct);

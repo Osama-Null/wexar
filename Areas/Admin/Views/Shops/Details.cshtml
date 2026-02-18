@@ -39,7 +39,7 @@
                         <tr>
                             <td>@p.Name</td>
                             <td>@p.CategoryName</td>
-                            <td>$@p.Price.ToString("N2")</td>
+                            <td>@p.Price.ToString("N3") KWD</td>
                             <td><span class="badge bg-@(p.IsAvailable ? "success" : "secondary")">@(p.IsAvailable ? "Available" : "Unavailable")</span></td>
                         </tr>
                     }

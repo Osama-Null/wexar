@@ -22,11 +22,11 @@ namespace Wexar.Models
         public int CategoryId { get; set; }
         public Category Category { get; set; } = null!;
 
-        [Column(TypeName = "decimal(18,2)")]
+        [Column(TypeName = "decimal(18,3)")]
         public decimal Price { get; set; }
 
         [StringLength(10)]
-        public string? Currency { get; set; } = "USD";
+        public string? Currency { get; set; } = "KWD";
 
         [StringLength(100)]
         public string? Brand { get; set; }

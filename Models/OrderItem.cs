@@ -21,10 +21,10 @@ namespace Wexar.Models
 
         public int Quantity { get; set; }
 
-        [Column(TypeName = "decimal(18,2)")]
+        [Column(TypeName = "decimal(18,3)")]
         public decimal UnitPrice { get; set; }
 
-        [Column(TypeName = "decimal(18,2)")]
+        [Column(TypeName = "decimal(18,3)")]
         public decimal TotalPrice { get; set; }
 
         [StringLength(50)]

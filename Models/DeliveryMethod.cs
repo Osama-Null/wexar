@@ -14,7 +14,7 @@ namespace Wexar.Models
         [StringLength(500)]
         public string? Description { get; set; }
 
-        [Column(TypeName = "decimal(18,2)")]
+        [Column(TypeName = "decimal(18,3)")]
         public decimal Fee { get; set; }
 
         public bool IsActive { get; set; } = true;

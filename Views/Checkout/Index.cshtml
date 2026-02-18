@@ -22,7 +22,7 @@
                         <div class="mb-3"><label class="form-label">Delivery Method</label>
                             @foreach (var dm in Model.DeliveryMethods)
                             {
-                                <div class="form-check"><input type="radio" name="DeliveryMethodId" value="@dm.Id" class="form-check-input" @(dm == Model.DeliveryMethods.First() ? "checked" : "") /><label class="form-check-label">@dm.Name - @dm.Fee.ToString("C") <small class="text-muted">(@dm.Description)</small></label></div>
+                                <div class="form-check"><input type="radio" name="DeliveryMethodId" value="@dm.Id" class="form-check-input" @(dm == Model.DeliveryMethods.First() ? "checked" : "") /><label class="form-check-label">@dm.Name - @dm.Fee.ToString("N3") KWD <small class="text-muted">(@dm.Description)</small></label></div>
                             }
                         </div>
                     }
@@ -37,11 +37,11 @@
                 @if (Model.Cart != null) {
                     @foreach (var item in Model.Cart.Items)
                     {
-                        <div class="d-flex justify-content-between mb-2"><span>@item.ProductName x@item.Quantity</span><span>@item.TotalPrice.ToString("C")</span></div>
+                        <div class="d-flex justify-content-between mb-2"><span>@item.ProductName x@item.Quantity</span><span>@item.TotalPrice.ToString("N3") KWD</span></div>
                     }
-                    <hr /><p>Subtotal: @Model.Cart.Subtotal.ToString("C")</p>
-                    <p>Tax: @Model.Cart.Tax.ToString("C")</p>
-                    <p class="fw-bold fs-5">Total: @Model.Cart.Total.ToString("C")</p>
+                    <hr /><p>Subtotal: @Model.Cart.Subtotal.ToString("N3") KWD</p>
+                    <p>Tax: @Model.Cart.Tax.ToString("N3") KWD</p>
+                    <p class="fw-bold fs-5">Total: @Model.Cart.Total.ToString("N3") KWD</p>
                 }
             </div></div>
         </div>

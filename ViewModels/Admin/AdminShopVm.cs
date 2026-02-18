@@ -92,12 +92,12 @@ namespace Wexar.ViewModels.Admin
         [StringLength(2000)]
         public string? Description { get; set; }
 
-        [Required]
+        [Range(1, int.MaxValue, ErrorMessage = "Please select a category.")]
         [Display(Name = "Category")]
         public int CategoryId { get; set; }
 
         [Required]
-        [Range(0.01, double.MaxValue, ErrorMessage = "Price must be greater than zero.")]
+        [Range(0.001, double.MaxValue, ErrorMessage = "Price must be greater than zero.")]
         public decimal Price { get; set; }
 
         [StringLength(100)]
@@ -118,6 +118,9 @@ namespace Wexar.ViewModels.Admin
         [Display(Name = "Initial Stock")]
         [Range(0, int.MaxValue)]
         public int InitialStock { get; set; } = 0;
+
+        [Display(Name = "Product Images")]
+        public List<IFormFile>? ProductImages { get; set; }
     }
 
     public class AdminShopProductVm

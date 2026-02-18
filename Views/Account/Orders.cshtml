@@ -20,7 +20,7 @@
                             <td>#@order.Id</td>
                             <td>@order.CreatedAt.ToString("MMM dd, yyyy")</td>
                             <td>@order.ItemCount</td>
-                            <td>@order.TotalAmount.ToString("C")</td>
+                            <td>@order.TotalAmount.ToString("N3") KWD</td>
                             <td><span class="badge bg-@(order.Status == "Delivered" ? "success" : order.Status == "Cancelled" ? "danger" : "warning")">@order.Status</span></td>
                             <td><a asp-action="OrderDetails" asp-route-id="@order.Id" class="btn btn-sm btn-outline-primary">Details</a></td>
                         </tr>

@@ -10,9 +10,9 @@
         <select name="status" class="form-select mb-2">@foreach (var s in (string[])ViewBag.Statuses) { <option value="@s" selected="@(Model.Status == s)">@s</option> }</select>
         <button class="btn btn-primary">Update</button>
     </form>
-    <hr /><p>Subtotal: @Model.Subtotal.ToString("C")</p><p>Tax: @Model.Tax.ToString("C")</p><p>Shipping: @Model.ShippingFee.ToString("C")</p><p class="fw-bold fs-5">Total: @Model.TotalAmount.ToString("C")</p>
+    <hr /><p>Subtotal: @Model.Subtotal.ToString("N3") KWD</p><p>Tax: @Model.Tax.ToString("N3") KWD</p><p>Shipping: @Model.ShippingFee.ToString("N3") KWD</p><p class="fw-bold fs-5">Total: @Model.TotalAmount.ToString("N3") KWD</p>
 </div></div></div></div>
 <h5 class="mt-4">Items</h5>
 <table class="table bg-white"><thead><tr><th>Product</th><th>Store</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
-    <tbody>@foreach (var i in Model.Items) { <tr><td>@i.ProductName</td><td>@i.StoreName</td><td>@i.Quantity</td><td>@i.UnitPrice.ToString("C")</td><td>@i.TotalPrice.ToString("C")</td></tr> }</tbody>
+    <tbody>@foreach (var i in Model.Items) { <tr><td>@i.ProductName</td><td>@i.StoreName</td><td>@i.Quantity</td><td>@i.UnitPrice.ToString("N3") KWD</td><td>@i.TotalPrice.ToString("N3") KWD</td></tr> }</tbody>
 </table>

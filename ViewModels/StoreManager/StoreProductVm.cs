@@ -29,7 +29,7 @@ namespace Wexar.ViewModels.StoreManager
         public decimal Price { get; set; }
 
         [StringLength(10)]
-        public string Currency { get; set; } = "USD";
+        public string Currency { get; set; } = "KWD";
 
         [StringLength(100)]
         public string? Brand { get; set; }

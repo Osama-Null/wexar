@@ -20,7 +20,7 @@
                         <div class="flex-grow-1">
                             <h6 class="mb-0">@item.ProductName</h6>
                             <small class="text-muted">@item.StoreName @if (!string.IsNullOrEmpty(item.Size)) { <span>&middot; Size: @item.Size</span> } @if (!string.IsNullOrEmpty(item.Color)) { <span>&middot; Color: @item.Color</span> }</small>
-                            <p class="text-primary mb-0">@item.Price.ToString("C")</p>
+                            <p class="text-primary mb-0">@item.Price.ToString("N3") KWD</p>
                         </div>
                         <form asp-action="Update" method="post" class="d-flex align-items-center gap-2">
                             <input type="hidden" name="productId" value="@item.ProductId" />
@@ -37,9 +37,9 @@
             <div class="col-md-4">
                 <div class="card"><div class="card-body">
                     <h5>Order Summary</h5>
-                    <p>Subtotal: <strong>@Model.Subtotal.ToString("C")</strong></p>
-                    <p>Tax (5%): <strong>@Model.Tax.ToString("C")</strong></p>
-                    <hr /><p class="fs-5 fw-bold">Total: @Model.Total.ToString("C")</p>
+                    <p>Subtotal: <strong>@Model.Subtotal.ToString("N3") KWD</strong></p>
+                    <p>Tax (5%): <strong>@Model.Tax.ToString("N3") KWD</strong></p>
+                    <hr /><p class="fs-5 fw-bold">Total: @Model.Total.ToString("N3") KWD</p>
                     <a asp-controller="Checkout" asp-action="Index" class="btn btn-primary w-100"><i class="bi bi-credit-card"></i> Checkout</a>
                     <form asp-action="Clear" method="post" class="mt-2">
                         <button type="submit" class="btn btn-outline-danger w-100 btn-sm">Clear Cart</button>

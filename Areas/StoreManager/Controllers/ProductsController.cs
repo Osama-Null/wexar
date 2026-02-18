@@ -118,7 +118,7 @@ namespace Wexar.Areas.StoreManager.Controllers
                 Description = product.Description,
                 CategoryId = product.CategoryId,
                 Price = product.Price,
-                Currency = product.Currency ?? "USD",
+                Currency = product.Currency ?? "KWD",
                 Brand = product.Brand,
                 Size = product.Size,
                 Color = product.Color,

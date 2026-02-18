@@ -16,6 +16,7 @@ namespace Wexar.Areas.Admin.Controllers
         private readonly IProductService _productService;
         private readonly ICategoryService _categoryService;
         private readonly IFileUploadService _fileUploadService;
+        private readonly IInventoryService _inventoryService;
         private readonly UserManager<ApplicationUser> _userManager;
 
         public ShopsController(
@@ -23,12 +24,14 @@ namespace Wexar.Areas.Admin.Controllers
             IProductService productService,
             ICategoryService categoryService,
             IFileUploadService fileUploadService,
+            IInventoryService inventoryService,
             UserManager<ApplicationUser> userManager)
         {
             _storeService = storeService;
             _productService = productService;
             _categoryService = categoryService;
             _fileUploadService = fileUploadService;
+            _inventoryService = inventoryService;
             _userManager = userManager;
         }
 
@@ -132,6 +135,20 @@ namespace Wexar.Areas.Admin.Controllers
             {
                 foreach (var pVm in model.Products)
                 {
+                    var imageUrls = new List<string>();
+                    if (pVm.ProductImages != null)
+                    {
+                        foreach (var img in pVm.ProductImages)
+                        {
+                            try
+                            {
+                                var url = await _fileUploadService.UploadAsync(img, "products");
+                                imageUrls.Add(url);
+                            }
+                            catch (ArgumentException) { }
+                        }
+                    }
+
                     var product = new Product
                     {
                         Name = pVm.Name,
@@ -143,10 +160,19 @@ namespace Wexar.Areas.Admin.Controllers
                         Color = pVm.Color,
                         Gender = pVm.Gender,
                         Material = pVm.Material,
-                        IsAvailable = true
+                        IsAvailable = true,
+                        ImageUrls = imageUrls.Count > 0 ? System.Text.Json.JsonSerializer.Serialize(imageUrls) : null
                     };
 
                     await _productService.CreateAsync(product, store.Id);
+
+                    if (pVm.InitialStock > 0)
+                    {
+                        var inventories = await _inventoryService.GetByStoreAsync(store.Id);
+                        var inv = inventories.FirstOrDefault(i => i.ProductId == product.Id);
+                        if (inv != null)
+                            await _inventoryService.UpdateAsync(inv.Id, pVm.InitialStock, inv.ReorderLevel);
+                    }
                 }
             }
 

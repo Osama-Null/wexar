@@ -17,7 +17,7 @@
         <div class="col-md-6">
             <h2>@Model.Name</h2>
             <p class="text-muted">@Model.StoreName &middot; @Model.CategoryName</p>
-            <h3 class="text-primary">@Model.Price.ToString("C")</h3>
+            <h3 class="text-primary">@Model.Price.ToString("N3") KWD</h3>
             <p>@Model.Description</p>
             <table class="table table-sm"><tbody>
                 @if (!string.IsNullOrEmpty(Model.Brand)) { <tr><td><strong>Brand</strong></td><td>@Model.Brand</td></tr> }
